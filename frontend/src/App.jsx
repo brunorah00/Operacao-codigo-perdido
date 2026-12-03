@@ -63,11 +63,27 @@ function Help({onClose,onTutorial}){
   <div className="rules"><h3>Jogar no celular</h3><p>No celular, o mapa ocupa a tela e os comandos ficam embaixo. Toque nos comandos para montar uma sequência e depois em <strong>Executar</strong> ou <strong>Passo</strong>. Use <strong>Painel</strong> para voltar à tela completa, o botão de expansão para tela cheia quando disponível e o menu para acessar pistas, ranking e configurações.</p><h3>Como funciona a pontuação</h3><p>Cada pista começa valendo <strong>100 pontos</strong>. Uma resposta errada reduz seu valor em 15 pontos, e a dica reduz em 20. O mínimo é 40 pontos por pista. Além disso, <strong>cada comando executado desconta 1 ponto do setor</strong>, com saldo mínimo de zero. Avanços, giros, condições e tentativas contra paredes contam. Repetir avanço 3× executa 3 comandos; adicionar, remover, pausar ou limpar a sequência não desconta pontos. O bônus de conclusão também entra no saldo sujeito a esse desconto. Exemplo: 100 pontos conquistados − 20 comandos = 80 pontos.</p><p><strong>Atalhos:</strong> ↑ avançar · ← virar à esquerda · → virar à direita · C condição · Enter executar · Espaço dar um passo. Os atalhos adicionam comandos ao programa.</p><p className="muted">Perguntas e progresso são salvos neste navegador. No banco de desafios, você pode editar, adicionar, remover, importar e exportar perguntas. A edição reinicia a campanha.</p></div>
  </Modal>;
 }
-function QuestionBank({state,dispatch,onClose,confirm}){
- const [data,setData]=useState(()=>structuredClone(state.questions)),[level,setLevel]=useState(0),[index,setIndex]=useState(0),[error,setError]=useState(''),[notice,setNotice]=useState('');
+function QuestionBank({state,dispatch,onClose,confirm,onSaveQuestions,questionDraft}){
+ const [data,setData]=useState(()=>structuredClone(questionDraft??state.questions)),[level,setLevel]=useState(0),[index,setIndex]=useState(0),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const upload=useRef(null),q=data[level][index];
+ const [saving,setSaving]=useState(false);
  const update=(field,value)=>{setData(old=>old.map((qs,i)=>i===level?qs.map((q,j)=>j===index?{...q,[field]:value}:q):qs));setError('');};
- const save=()=>{try{const checked=validateQuestions(data);confirm('Salvar o banco de desafios?','A nova distribuição de cards reiniciará o progresso dos seis mapas. As perguntas serão salvas neste navegador.',()=>{dispatch({type:'QUESTIONS',questions:checked});onClose();});}catch(e){setError(e.message);}};
+ const save=()=>{
+  try{
+   const checked=validateQuestions(data);
+   const description=onSaveQuestions
+    ?'O novo banco ficará disponível para todos nesta sala. Se o banco mudar, a campanha começará do início.'
+    :'A nova distribuição de cards reiniciará o progresso dos seis mapas. As perguntas serão salvas neste navegador.';
+   confirm('Salvar o banco de desafios?',description,async()=>{
+    setSaving(true);
+    try{
+     if(onSaveQuestions)await onSaveQuestions(checked);
+     else dispatch({type:'QUESTIONS',questions:checked});
+     onClose();
+    }catch(error){setError(error.message);}finally{setSaving(false);}
+   });
+  }catch(error){setError(error.message);}
+ };
  const download=()=>{
   try{const checked=validateQuestions(data),blob=new Blob([JSON.stringify(checked,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='codigo-perdido-desafios.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice('Banco exportado. Guarde o arquivo para usar em outro navegador.');}catch(e){setError(e.message);}
  };
@@ -79,7 +95,7 @@ function QuestionBank({state,dispatch,onClose,confirm}){
   <div className="bank-selects"><label>Mapa<select value={level} onChange={e=>{setLevel(Number(e.target.value));setIndex(0);}}>{LEVEL_INFO.map((l,i)=><option key={i} value={i}>0{i+1} · {l.topic}</option>)}</select></label><label>Desafio<select value={index} onChange={e=>setIndex(Number(e.target.value))}>{data[level].map((q,j)=><option key={q.id} value={j}>{j+1}. {q.title||'Novo desafio'}</option>)}</select></label></div>
   <div className="bank-form"><label>Título<input maxLength={1200} value={q.title} onChange={e=>update('title',e.target.value)}/></label><label>Resposta correta<input maxLength={100} value={q.answer} onChange={e=>update('answer',e.target.value)} placeholder="Ex.: 7, 3,5 ou 1/2"/></label><label className="full">Enunciado<textarea rows={3} maxLength={1200} value={q.prompt} onChange={e=>update('prompt',e.target.value)}/></label><label className="full">Dica<textarea rows={2} maxLength={1200} value={q.hint} onChange={e=>update('hint',e.target.value)}/></label><label className="full">Explicação da solução<textarea rows={2} maxLength={1200} value={q.explanation} onChange={e=>update('explanation',e.target.value)}/></label><label className="full">Pista da história<input maxLength={1200} value={q.clue} onChange={e=>update('clue',e.target.value)}/></label></div>
   <div className="bank-tools"><button className="secondary" disabled={data[level].length>=12} onClick={()=>{setData(old=>old.map((qs,i)=>i===level?[...qs,{id:`custom-${Date.now()}`,title:'Novo desafio',prompt:'',answer:'',hint:'',explanation:'',clue:''}]:qs));setIndex(data[level].length);}}><Icon name="plus" size={16}/>Adicionar pergunta</button><button className="text-button danger-text" disabled={data[level].length<=3} onClick={()=>{setData(old=>old.map((qs,i)=>i===level?qs.filter((_,j)=>j!==index):qs));setIndex(0);}}><Icon name="trash" size={16}/>Remover pergunta</button></div>
-  <div className="modal-footer"><span className="muted small">{data.reduce((n,qs)=>n+qs.length,0)} perguntas · Salvo somente neste navegador</span><button className="primary" onClick={save}>Salvar banco<Icon name="check" size={16}/></button></div>
+  <div className="modal-footer"><span className="muted small">{data.reduce((n,qs)=>n+qs.length,0)} perguntas · {onSaveQuestions?'Banco compartilhado nesta sala':'Salvo somente neste navegador'}</span><button className="primary" onClick={save} disabled={saving}>{saving?'Salvando…':'Salvar banco'}<Icon name="check" size={16}/></button></div>
  </Modal>;
 }
 export function PlayerEntry({onEnter,hasLegacy=false}){
@@ -108,9 +124,36 @@ export function Ranking({rows,generalRows=[],roomName,playerId,onClose,online=fa
   <div className="ranking-footnote"><Icon name="bulb" size={17}/><p>O ranking guarda o melhor resultado e os comandos usados para obtê-lo. Reiniciar mantém essa marca. Em empate de pontos, vence quem usou menos comandos; se ambos forem iguais, a posição é compartilhada.</p></div>
  </Modal>;
 }
-export default function App({initialState,account,onLogout,onCompetitionReset,onLeaveRoom}){
- const accountStorage=typeof window==='undefined'?null:{getItem:()=>window.localStorage.getItem(`codigo-perdido-conta-${account?.id}:${account?.competition_id}`),setItem:(_key,value)=>window.localStorage.setItem(`codigo-perdido-conta-${account?.id}:${account?.competition_id}`,value)};
- const [store,setStore]=useState(()=>{if(account){let existing;try{existing=readPlayers(accountStorage);}catch{existing=emptyPlayers();}if(existing.players.some(p=>p.id===account.id))return existing;const state=freshGame();return {...emptyPlayers(),players:[{id:account.id,givenName:'Conta',familyName:'Online',campaign:campaignData(state),best:{scoringVersion:SCORING_VERSION,score:0,commands:0,clues:0,completed:0}}]};}if(initialState)return {...emptyPlayers(initialState.questions),pendingLegacy:campaignData(initialState)};if(typeof window==='undefined')return emptyPlayers();try{return readPlayers(window.localStorage);}catch{return emptyPlayers();}});
+export default function App({initialState,account,onLogout,onCompetitionReset,onLeaveRoom,onSaveQuestions}){
+ const publishedBank=account?.question_bank;
+ const roomQuestions=useMemo(()=>publishedBank?validateQuestions(publishedBank):DEFAULT_QUESTIONS,[publishedBank]);
+ const legacyKey=account?`codigo-perdido-conta-${account.id}:${account.competition_id}`:null;
+ const storageKey=account?`${legacyKey}:${account.question_bank_revision}`:null;
+ const [legacyPlayer]=useState(()=>account&&!account.question_bank_revision
+  ?readPlayers({getItem:()=>window.localStorage.getItem(legacyKey)}).players.find(p=>p.id===account.id)
+  :null);
+ const questionDraft=onSaveQuestions&&legacyPlayer&&JSON.stringify(legacyPlayer.campaign.questions)!==JSON.stringify(roomQuestions)
+  ?legacyPlayer.campaign.questions
+  :null;
+ const accountStorage=typeof window==='undefined'?null:{
+  getItem:()=>window.localStorage.getItem(storageKey),
+  setItem:(_key,value)=>window.localStorage.setItem(storageKey,value)
+ };
+ const [store,setStore]=useState(()=>{
+  if(account){
+   let existing;
+   try{existing=readPlayers(accountStorage);}catch{existing=emptyPlayers();}
+   const saved=existing.players.find(p=>p.id===account.id);
+   if(saved&&JSON.stringify(saved.campaign.questions)===JSON.stringify(roomQuestions))return existing;
+   if(!saved&&legacyPlayer&&JSON.stringify(legacyPlayer.campaign.questions)===JSON.stringify(roomQuestions))
+    return {...emptyPlayers(roomQuestions),players:[legacyPlayer]};
+   const state=freshGame(roomQuestions);
+   return {...emptyPlayers(roomQuestions),players:[{id:account.id,givenName:'Conta',familyName:'Online',campaign:campaignData(state),best:{scoringVersion:SCORING_VERSION,score:0,commands:0,clues:0,completed:0}}]};
+  }
+  if(initialState)return {...emptyPlayers(initialState.questions),pendingLegacy:campaignData(initialState)};
+  if(typeof window==='undefined')return emptyPlayers();
+  try{return readPlayers(window.localStorage);}catch{return emptyPlayers();}
+ });
  const [playerId,setPlayerId]=useState(account?.id??null),[saveError,setSaveError]=useState(false);
  const player=store.players.find(p=>p.id===playerId);
  const liveRanking=useLiveLeaderboard(account,player);
@@ -118,7 +161,7 @@ export default function App({initialState,account,onLogout,onCompetitionReset,on
  useEffect(()=>{if(!store.players.length)return;try{setSaveError(!savePlayers(account?accountStorage:window.localStorage,store));}catch{setSaveError(true);}},[store]);
  const enter=(given,family)=>{const result=joinPlayer(store,given,family);setStore(result.store);setPlayerId(result.playerId);};
  if(!player)return <PlayerEntry onEnter={enter} hasLegacy={!!store.pendingLegacy}/>;
- return <GameClient key={player.id} initialState={restoreCampaign(player.campaign)} player={account?{...player,givenName:account.name,familyName:''}:player} roomId={account?.room_id} roomName={account?.room_name} roomCode={account?.room_code} onLeaveRoom={onLeaveRoom} competitionId={account?.competition_id} canResetCompetition={['teacher','admin'].includes(account?.role)&&account.status==='active'} onCompetitionReset={onCompetitionReset} canManageQuestions={!account||['teacher','admin'].includes(account.role)} ranking={account?liveRanking.rows:rankingRows(store,player.campaign.questions)} generalRanking={liveRanking.generalRows} rankingOnline={!!account} rankingStatus={liveRanking.status} onProgress={progress} onSwitchPlayer={account?onLogout:()=>setPlayerId(null)} saveError={saveError}/>;
+ return <GameClient key={player.id} initialState={restoreCampaign(player.campaign)} player={account?{...player,givenName:account.name,familyName:''}:player} roomId={account?.room_id} roomName={account?.room_name} roomCode={account?.room_code} onLeaveRoom={onLeaveRoom} onSaveQuestions={onSaveQuestions} questionDraft={questionDraft} competitionId={account?.competition_id} canResetCompetition={['teacher','admin'].includes(account?.role)&&account.status==='active'} onCompetitionReset={onCompetitionReset} canManageQuestions={!account||['teacher','admin'].includes(account.role)} ranking={account?liveRanking.rows:rankingRows(store,player.campaign.questions)} generalRanking={liveRanking.generalRows} rankingOnline={!!account} rankingStatus={liveRanking.status} onProgress={progress} onSwitchPlayer={account?onLogout:()=>setPlayerId(null)} saveError={saveError}/>;
 }
 export function PlayControls({state,dispatch,repeat,setRepeat}){
  const run=state.runs[state.level],blocked=state.running||!!state.active||run.completed||!!run.impact;
@@ -128,7 +171,7 @@ export function PlayControls({state,dispatch,repeat,setRepeat}){
   <div className="play-execution"><div className="play-loop"><select aria-label="Quantidade de avanços na repetição" value={repeat} onChange={e=>setRepeat(Number(e.target.value))} disabled={blocked}>{[2,3,4,5,6,7,8].map(n=><option key={n} value={n}>{n}×</option>)}</select><button disabled={blocked||state.queue.length>=30} onClick={()=>dispatch({type:'ADD',command:'forward',repeat})} aria-label={`Adicionar repetição de ${repeat} avanços`}><Icon name="loop" size={19}/><span>Repetir</span></button></div><button className="primary play-run" disabled={!state.queue.length||!!state.active||run.completed} onClick={()=>dispatch({type:state.running?'STOP':'START'})}><Icon name={state.running?'pause':'play'} size={19}/>{state.running?'Pausar':'Executar'}</button><button className="secondary play-step" disabled={state.running||!state.queue.length||!!state.active||run.completed} onClick={()=>dispatch({type:'STEP'})}><Icon name="step" size={18}/><span>Passo</span></button></div>
  </section>;
 }
-export function GameClient({initialState,player,ranking=[],rankingOnline=false,rankingStatus='',onProgress=()=>{},onSwitchPlayer=()=>{},saveError=false,initialFocusMode,canManageQuestions=true,competitionId,canResetCompetition=false,onCompetitionReset,roomId,roomName,roomCode,onLeaveRoom,generalRanking=[]}){
+export function GameClient({initialState,player,ranking=[],rankingOnline=false,rankingStatus='',onProgress=()=>{},onSwitchPlayer=()=>{},saveError=false,initialFocusMode,canManageQuestions=true,competitionId,canResetCompetition=false,onCompetitionReset,roomId,roomName,roomCode,onLeaveRoom,onSaveQuestions,questionDraft,generalRanking=[]}){
  const [state,dispatch]=useReducer(gameReducer,initialState,seed=>seed||freshGame());
  const [competitionResetOpen,setCompetitionResetOpen]=useState(false);
  const resetDialogChanged=open=>{setCompetitionResetOpen(open);if(open)dispatch({type:'STOP'});};
@@ -208,7 +251,7 @@ export function GameClient({initialState,player,ranking=[],rankingOnline=false,r
   {modal==='tutorial'&&<Modal title="Aprenda com o R-07" eyebrow="PRIMEIROS COMANDOS" onClose={closeTutorial} wide><Tutorial onDone={closeTutorial}/></Modal>}
   {modal==='notebook'&&<Notebook state={state} onClose={()=>setModal(null)}/>}
   {modal==='ranking'&&<Ranking rows={ranking} generalRows={generalRanking} roomName={roomName} online={rankingOnline} status={rankingStatus} playerId={player.id} onClose={()=>setModal(null)}/>}
-  {canManageQuestions&&modal==='questions'&&<QuestionBank state={state} dispatch={dispatch} onClose={()=>setModal(null)} confirm={confirm}/>}
+  {canManageQuestions&&modal==='questions'&&<QuestionBank state={state} dispatch={dispatch} onSaveQuestions={onSaveQuestions} questionDraft={questionDraft} onClose={()=>setModal(null)} confirm={confirm}/>}
   {confirmation&&<Modal title={confirmation.title} eyebrow="CONFIRMAR ALTERAÇÃO" onClose={()=>setConfirmation(null)}><p className="confirm-description">{confirmation.description}</p><div className="modal-footer"><button className="secondary" onClick={()=>setConfirmation(null)}>Cancelar</button><button className="primary" onClick={()=>{confirmation.action();setConfirmation(null);}}>Confirmar<Icon name="check" size={17}/></button></div></Modal>}
  </div>;
 }

@@ -92,7 +92,7 @@ export default function AccountGate({children}){
  if(selectedRoomId&&(!competition||missing))return panel(<><p role="status">{competitionLoadError||(missing?'Esta sala foi excluída.':'Conectando à sala…')}</p><button className="secondary" onClick={refresh}>Tentar novamente</button><button className="secondary" onClick={()=>session?setTeacherRoom(null):forgetStudent()}>Voltar à entrada</button></>);
  if(!session&&student){
   if(student.competition_id!==competition.competition_id||verified!==`${student.id}:${competition.competition_id}`)return panel(<><p role="status">Verificando sua entrada…</p><button onClick={()=>setRetry(value=>value+1)}>Tentar novamente</button><button onClick={logout}>Voltar à entrada</button></>);
-  return children({profile:student,logout,onCompetitionReset:apply});
+  return children({profile:{...student,question_bank:competition.question_bank,question_bank_revision:competition.question_bank_revision},logout,onCompetitionReset:apply});
  }
  if(!session)return panel(<>
   <h1>{role==='teacher'&&mode==='signup'?'Cadastro de professor':'Bem-vindo, detetive.'}</h1>
@@ -119,7 +119,15 @@ export default function AccountGate({children}){
  if(!['teacher','admin'].includes(profile.role))return panel(<><p>Para jogar como aluno, saia e entre com um apelido.</p><button onClick={logout}>Sair</button></>);
  if(profile.status!=='active')return panel(<><h1>{profile.status==='pending'?'Aguardando aprovação':profile.status==='rejected'?'Cadastro recusado':'Acesso revogado'}</h1><p>O acesso de professor depende da liberação do administrador.</p><button disabled={busy} onClick={logout}>Sair</button></>);
  if(!teacherRoom)return panel(<>{notice&&<p role="status">{notice}</p>}<RoomDashboard profile={profile} onEnter={setTeacherRoom} onLogout={logout}>{profile.role==='admin'&&<TeacherRequests/>}</RoomDashboard></>);
- return children({profile:{...profile,room_id:competition.id,room_name:competition.name,room_code:teacherRoom.join_code,competition_id:competition.competition_id},logout,onCompetitionReset:apply,onLeaveRoom:()=>setTeacherRoom(null)});
+ const saveQuestions=async questions=>{
+  const {data,error}=await supabase.rpc('save_school_room_questions',{
+   p_room_id:competition.id,p_competition_id:competition.competition_id,
+   p_expected_revision:competition.question_bank_revision,p_questions:questions
+  });
+  if(error)throw Error(competitionError(error));
+  apply(data);
+ };
+ return children({profile:{...profile,room_id:competition.id,room_name:competition.name,room_code:teacherRoom.join_code,competition_id:competition.competition_id,question_bank:competition.question_bank,question_bank_revision:competition.question_bank_revision},logout,onCompetitionReset:apply,onLeaveRoom:()=>setTeacherRoom(null),onSaveQuestions:saveQuestions});
 }
 function TeacherRequests(){
  const [rows,setRows]=useState([]),[error,setError]=useState(''),[busy,setBusy]=useState(false);

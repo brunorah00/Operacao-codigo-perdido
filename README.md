@@ -61,7 +61,7 @@ O **Ranking da sala** mostra seus alunos. O **Ranking geral** reúne os alunos d
 
 Cada professor pode excluir ou reiniciar apenas suas salas; o administrador pode gerenciar todas. Excluir remove sala, código, participantes e resultados dos dois rankings. Reiniciar preserva sala e código, mas inicia uma rodada nova para seus participantes. Outras salas e contas de professores são preservadas. Sessões antigas não podem repor resultados removidos.
 
-Nomes e recordes ficam no servidor. Progresso da campanha, perguntas personalizadas e evolução individual ficam no navegador, separados por rodada. Os pontos ainda são calculados pelo frontend.
+Nomes e recordes ficam no servidor. Professores publicam perguntas personalizadas no banco compartilhado de cada sala. Progresso da campanha e evolução individual ficam no navegador, separados por rodada e versão do banco. Os pontos ainda são calculados pelo frontend.
 
 Professores podem recuperar o acesso em **Professor / admin → Esqueci minha senha**. Recebem um link por e-mail e definem uma nova senha, sem intervenção do administrador. Consulte a configuração de URLs em [backend/README.md](backend/README.md); essa funcionalidade não exige migração SQL.
 

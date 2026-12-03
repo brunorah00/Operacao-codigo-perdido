@@ -1,0 +1,446 @@
+[
+  [
+    {
+      "id": "roberta-est-01",
+      "title": "Taxa de condomínio",
+      "prompt": "De 54 apartamentos, 36 pagam R$ 270 de condomínio e os demais pagam R$ 360. Qual é a taxa média, em reais?",
+      "answer": "300",
+      "hint": "Calcule quanto os 54 apartamentos pagam juntos.",
+      "explanation": "(36 × 270 + 18 × 360) ÷ 54 = 300.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-02",
+      "title": "Salários da padaria",
+      "prompt": "Uma padaria tem 1 gerente que recebe R$ 2.800, 5 atendentes que recebem R$ 1.050 cada, 2 padeiros que recebem R$ 1.300 cada, 1 confeiteiro que recebe R$ 1.000 e 3 caixas que recebem R$ 1.200 cada. Qual é a média salarial em reais, arredondada a 2 casas decimais?",
+      "answer": "1270.83",
+      "hint": "Multiplique cada salário pelo número de funcionários do cargo.",
+      "explanation": "Os 12 funcionários recebem R$ 15.250 no total. 15.250 ÷ 12 ≈ 1.270,83.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-04a1",
+      "title": "Média de erros",
+      "prompt": "Em uma pesquisa de 40 páginas, 28 páginas têm 0 erros, 8 têm 1 erro e 4 têm 2 erros. Qual é a média de erros por página?",
+      "answer": "0.4",
+      "hint": "O total de erros é a soma dos erros de todas as páginas.",
+      "explanation": "(0 × 28 + 1 × 8 + 2 × 4) ÷ 40 = 0,4.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-04a2",
+      "title": "Mediana de erros",
+      "prompt": "Em uma pesquisa de 40 páginas, 28 páginas têm 0 erros, 8 têm 1 erro e 4 têm 2 erros. Qual é a mediana de erros por página?",
+      "answer": "0",
+      "hint": "Ordene as páginas pelo número de erros e observe as posições 20 e 21.",
+      "explanation": "As duas posições centrais estão entre as primeiras 28 páginas, todas com zero erros.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-04a3",
+      "title": "Moda de erros",
+      "prompt": "Em uma pesquisa de 40 páginas, 28 páginas têm 0 erros, 8 têm 1 erro e 4 têm 2 erros. Qual é a moda do número de erros por página?",
+      "answer": "0",
+      "hint": "Procure o número de erros que aparece em mais páginas.",
+      "explanation": "Zero erros ocorre em 28 páginas, mais do que qualquer outro valor.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-07",
+      "title": "Tempo de leitura",
+      "prompt": "Os tempos de leitura de seis contratos são 36, 17, 27, 13, 13 e 13 minutos. Qual é o tempo médio em minutos, com uma casa decimal?",
+      "answer": "19.8",
+      "hint": "Some os seis tempos e divida por seis.",
+      "explanation": "119 ÷ 6 ≈ 19,8 minutos.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-09",
+      "title": "Maior amplitude",
+      "prompt": "Uma fábrica descarta o lote de maior amplitude. Medidas em cm: lote 1 (9,80; 10,30; 10,30; 10,30; 10,30), 2 (10,55; 10,58; 10,58; 10,60; 10,60), 3 (9,80; 9,80; 10,00; 10,00; 10,20), 4 (9,90; 9,90; 9,90; 10,20; 10,20), 5 (9,30; 9,30; 9,50; 9,50; 9,50). Digite o número do lote descartado.",
+      "answer": "1",
+      "hint": "Amplitude é a diferença entre a maior e a menor medida de cada lote.",
+      "explanation": "As amplitudes são 0,50; 0,05; 0,40; 0,30 e 0,20 cm. O lote 1 tem a maior.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-10a",
+      "title": "Moda de interrupções",
+      "prompt": "Em 30 dias, foram registrados 0, 1, 2, 3 e 4 cortes de energia em, respectivamente, 5, 6, 6, 10 e 3 dias. Qual é a moda do número de cortes diários?",
+      "answer": "3",
+      "hint": "Identifique a maior frequência e o número de cortes a que ela corresponde.",
+      "explanation": "Dez dias tiveram três cortes. Três é a moda.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-10b",
+      "title": "Média de interrupções",
+      "prompt": "Em 30 dias, foram registrados 0, 1, 2, 3 e 4 cortes de energia em, respectivamente, 5, 6, 6, 10 e 3 dias. Qual é a média diária de cortes?",
+      "answer": "2",
+      "hint": "Calcule o total de cortes antes de dividir pelos 30 dias.",
+      "explanation": "(0 × 5 + 1 × 6 + 2 × 6 + 3 × 10 + 4 × 3) ÷ 30 = 2.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-est-11",
+      "title": "Mediana regional",
+      "prompt": "Os números de pessoas com diabetes tipo 2 em 13 macrorregiões são 714, 186, 448, 36, 460, 255, 110, 45, 86, 47, 39, 153 e 128. Qual é a mediana desses números?",
+      "answer": "128",
+      "hint": "Ordene os 13 números e observe o sétimo.",
+      "explanation": "A lista ordenada é 36, 39, 45, 47, 86, 110, 128, 153, 186, 255, 448, 460 e 714. O sétimo valor é 128.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-p1-02",
+      "title": "Combinações no restaurante",
+      "prompt": "Um restaurante serve 3 pratos principais, 2 acompanhamentos e 4 bebidas. Quantas refeições diferentes podem ser montadas escolhendo exatamente um item de cada categoria?",
+      "answer": "24",
+      "hint": "Multiplique as quantidades de escolhas das três categorias.",
+      "explanation": "3 × 2 × 4 = 24 refeições.",
+      "clue": "O registro do arquivo foi recuperado."
+    },
+    {
+      "id": "roberta-p2-02",
+      "title": "Cartões numerados",
+      "prompt": "Uma caixa tem 12 cartões numerados de 1 a 12. Qual é a probabilidade de retirar ao acaso um cartão cujo número seja par e múltiplo de 3? Responda em fração ou decimal.",
+      "answer": "1/6",
+      "hint": "Liste os números que são múltiplos de 2 e 3 ao mesmo tempo.",
+      "explanation": "Apenas 6 e 12 servem. São 2 cartões de 12, ou 1/6.",
+      "clue": "O registro do arquivo foi recuperado."
+    }
+  ],
+  [
+    {
+      "id": "roberta-est-04b1",
+      "title": "Variância dos erros",
+      "prompt": "Em 40 páginas, 28 têm 0 erros, 8 têm 1 erro e 4 têm 2 erros. A média é 0,4 erro por página. Qual é a variância populacional?",
+      "answer": "0.44",
+      "hint": "Pondere os quadrados dos desvios pela quantidade de páginas.",
+      "explanation": "A média dos quadrados é (8 + 4 × 4) ÷ 40 = 0,60. A variância é 0,60 − 0,4² = 0,44.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-est-04b2",
+      "title": "Desvio padrão dos erros",
+      "prompt": "Em 40 páginas, 28 têm 0 erros, 8 têm 1 erro e 4 têm 2 erros. A variância populacional é 0,44. Qual é o desvio padrão, arredondado a 3 casas decimais?",
+      "answer": "0.663",
+      "hint": "Tire a raiz quadrada da variância.",
+      "explanation": "A raiz quadrada de 0,44 é aproximadamente 0,663.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-est-05a",
+      "title": "Regularidade pela amplitude",
+      "prompt": "As notas das turmas são A (3, 5, 7, 5, 5), B (6, 6, 4, 4, 5), C (9, 1, 6, 5, 4) e D (7, 8, 5, 2, 3). Ordene da menor à maior amplitude e digite o código de quatro dígitos, usando A=1, B=2, C=3 e D=4.",
+      "answer": "2143",
+      "hint": "Subtraia a menor nota da maior em cada turma.",
+      "explanation": "As amplitudes são 4, 2, 8 e 6. A ordem é B, A, D, C.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-est-05b",
+      "title": "Regularidade entre C e D",
+      "prompt": "As notas da turma C são 9, 1, 6, 5 e 4. As de D são 7, 8, 5, 2 e 3. Qual apresenta menor desvio padrão populacional? Digite 3 para C ou 4 para D.",
+      "answer": "4",
+      "hint": "As duas turmas têm média 5. Compare os quadrados dos desvios.",
+      "explanation": "As variâncias são 6,8 para C e 5,2 para D. D tem menor desvio padrão.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-est-05c",
+      "title": "Regularidade entre A e B",
+      "prompt": "As notas de A são 3, 5, 7, 5 e 5. As de B são 6, 6, 4, 4 e 5. Qual apresenta menor desvio padrão populacional? Digite 1 para A ou 2 para B.",
+      "answer": "2",
+      "hint": "As duas turmas têm média 5. Compare os quadrados dos desvios.",
+      "explanation": "As variâncias são 1,6 para A e 0,8 para B. B tem menor desvio padrão.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-est-06",
+      "title": "Medidas fora do intervalo",
+      "prompt": "As 12 medidas em mm são 8,7; 8,5; 9,2; 8,8; 8,9; 8,6; 8,7; 8,6; 8,4; 8,7; 8,6; 8,7. Quantas ficam fora do intervalo fechado de um desvio padrão populacional acima ou abaixo da média?",
+      "answer": "4",
+      "hint": "Calcule os limites média menos desvio e média mais desvio sem arredondar antes de comparar.",
+      "explanation": "A média é 8,7 e o desvio é cerca de 0,1958. As medidas 8,4; 8,5; 8,9 e 9,2 ficam fora.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-p1-01",
+      "title": "Escolha de atividades",
+      "prompt": "A escola oferece 4 modalidades esportivas, 4 cursos técnicos e 3 aprofundamentos. Rômulo escolhe 3 esportes, 2 cursos e 1 aprofundamento. Quantas seleções diferentes pode fazer, sem considerar a ordem?",
+      "answer": "72",
+      "hint": "Calcule quantos grupos pode formar em cada categoria e multiplique.",
+      "explanation": "Há 4 grupos de esportes, 6 pares de cursos e 3 aprofundamentos. 4 × 6 × 3 = 72.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-p1-03",
+      "title": "Desvio padrão das idades",
+      "prompt": "As idades de oito alunos são 13, 15, 15, 19, 21, 25, 25 e 27 anos. Qual é o desvio padrão populacional em anos?",
+      "answer": "5",
+      "hint": "Calcule a média e divida a soma dos desvios quadráticos por 8.",
+      "explanation": "A média é 20 e a soma dos quadrados dos desvios é 200. A raiz de 200 ÷ 8 é 5.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-p1-04",
+      "title": "Desvio padrão das vendas",
+      "prompt": "Os funcionários A, B, C e D têm variâncias de vendas diárias de 2,00; 5,36; 1,84 e 6,00, respectivamente. Qual é o menor desvio padrão, com duas casas decimais?",
+      "answer": "1.36",
+      "hint": "Compare as variâncias e tire a raiz quadrada apenas da menor.",
+      "explanation": "A menor variância é 1,84. Sua raiz é aproximadamente 1,36.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-p1-05",
+      "title": "Anagramas de BAGRE",
+      "prompt": "Quantos anagramas distintos de BAGRE têm B e A sempre juntas, em qualquer ordem?",
+      "answer": "48",
+      "hint": "Considere BA ou AB como um único bloco.",
+      "explanation": "O bloco e as outras três letras podem ser ordenados de 4! formas. Há 2 ordens internas, então 2 × 24 = 48.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-p2-01",
+      "title": "Alerta de chuva",
+      "prompt": "Das 399 cidades do Paraná, 81 receberam um alerta de chuvas intensas. Qual é a probabilidade de escolher ao acaso uma cidade com alerta? Digite a porcentagem com uma casa decimal, sem o sinal %.",
+      "answer": "20.3",
+      "hint": "Divida os casos favoráveis pelo total e multiplique por 100.",
+      "explanation": "81 ÷ 399 × 100 ≈ 20,3.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    },
+    {
+      "id": "roberta-p2-03",
+      "title": "Notas de odontologia",
+      "prompt": "Dos 35 alunos de uma turma, 10 tiraram 100, 11 tiraram 80 e 14 tiraram 60. Qual é a probabilidade de um aluno escolhido ao acaso ter tirado 60? Responda em fração ou decimal.",
+      "answer": "2/5",
+      "hint": "Use como numerador a quantidade de alunos que tiraram 60.",
+      "explanation": "14 ÷ 35 = 2/5 = 0,4.",
+      "clue": "As medições confirmaram o sinal do laboratório."
+    }
+  ],
+  [
+    {
+      "id": "roberta-p2-06",
+      "title": "Ficha com estrela",
+      "prompt": "Há 12 fichas azuis e 8 verdes. Cinco azuis e três verdes têm estrela. Sabendo que a ficha sorteada tem estrela, qual é a probabilidade de ela ser azul? Responda em fração ou decimal.",
+      "answer": "5/8",
+      "hint": "Considere apenas as fichas com estrela.",
+      "explanation": "Há oito fichas com estrela e cinco são azuis. A probabilidade é 5/8.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-p2-07",
+      "title": "Agência de origem",
+      "prompt": "Uma empresa contrata 40% dos funcionários da agência X e 60% da Y. As taxas de aprovação são 75% para X e 50% para Y. Qual é a probabilidade de um aprovado escolhido ao acaso vir de X? Responda em fração ou decimal.",
+      "answer": "1/2",
+      "hint": "Calcule a parcela de aprovados de cada agência na população total.",
+      "explanation": "X contribui 0,40 × 0,75 = 0,30 e Y contribui 0,60 × 0,50 = 0,30. A razão é 0,30 ÷ 0,60 = 0,50.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-p2-05",
+      "title": "Triagem positiva",
+      "prompt": "Em um território, 20% das famílias são vulneráveis. A triagem é positiva em 80% das vulneráveis e em 20% das demais. Qual é a probabilidade de uma família com resultado positivo ser vulnerável? Responda em fração ou decimal.",
+      "answer": "1/2",
+      "hint": "Some as parcelas de verdadeiros e falsos positivos.",
+      "explanation": "Os verdadeiros positivos são 0,20 × 0,80 = 0,16. Os falsos positivos são 0,80 × 0,20 = 0,16. A razão é 0,16 ÷ 0,32.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-p2-08",
+      "title": "Resultado de exame",
+      "prompt": "Uma doença atinge 2% da população. O exame dá positivo para 90% das pessoas com a doença e 15% das pessoas sem ela. Se o exame deu positivo, qual é a probabilidade de a pessoa ter a doença? Digite a porcentagem com duas casas decimais, sem o sinal %.",
+      "answer": "10.91",
+      "hint": "Compare a parcela de doentes com exame positivo com a parcela total de positivos.",
+      "explanation": "A razão é 0,018 ÷ (0,018 + 0,147), aproximadamente 10,91%.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-08",
+      "title": "Corrida por aplicativo",
+      "prompt": "Três pessoas têm probabilidades de 0,20, 0,25 e 0,30 de conseguir transporte por aplicativo em menos de 15 minutos. Suponha independência. Qual é a probabilidade de nenhuma delas conseguir? Responda em fração ou decimal.",
+      "answer": "0.42",
+      "hint": "Calcule o complemento da probabilidade de cada pessoa e multiplique.",
+      "explanation": "0,80 × 0,75 × 0,70 = 0,42.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-01a",
+      "title": "Viaturas por chamado",
+      "prompt": "Chamados exigem 0, 1 ou 2 viaturas com probabilidades de 0,20, 0,50 e 0,30, respectivamente. Qual é o número esperado de viaturas por chamado?",
+      "answer": "1.1",
+      "hint": "Multiplique cada quantidade pela sua probabilidade e some.",
+      "explanation": "0 × 0,20 + 1 × 0,50 + 2 × 0,30 = 1,10.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-01b",
+      "title": "Variância das viaturas",
+      "prompt": "Chamados exigem 0, 1 ou 2 viaturas com probabilidades de 0,20, 0,50 e 0,30, respectivamente. Qual é a variância do número de viaturas por chamado?",
+      "answer": "0.49",
+      "hint": "Subtraia o quadrado da esperança da esperança dos quadrados.",
+      "explanation": "A esperança é 1,10 e a esperança dos quadrados é 1,70. A variância é 1,70 − 1,10² = 0,49.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-02",
+      "title": "Dado justo e amostra",
+      "prompt": "Em 100 lançamentos de um dado justo, as faces de 1 a 6 apareceram, respectivamente, 15, 17, 14, 20, 16 e 18 vezes. Qual é a média teórica menos a média observada?",
+      "answer": "-0.09",
+      "hint": "A média teórica de um dado justo é 3,5. Pondere os valores observados pelas frequências.",
+      "explanation": "A soma ponderada é 359, então a média observada é 3,59. 3,50 − 3,59 = −0,09.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-03",
+      "title": "Arrecadação esperada",
+      "prompt": "Uma ação pode arrecadar R$ 40.000 com probabilidade 0,50. Outra pode arrecadar R$ 25.000 com probabilidade 0,40. Fora desses casos, cada ação rende zero. Qual é o valor esperado total em reais?",
+      "answer": "30000",
+      "hint": "Pondere o valor de cada ação pela sua probabilidade e some.",
+      "explanation": "0,50 × 40.000 + 0,40 × 25.000 = 30.000.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-04",
+      "title": "Acionamentos do relé",
+      "prompt": "O relé pode acionar 0, 1, 2 ou 3 vezes por ciclo, com probabilidades 0,10, 0,40, 0,30 e 0,20, respectivamente. Qual é a probabilidade de no máximo um acionamento? Responda em fração ou decimal.",
+      "answer": "0.5",
+      "hint": "No máximo um inclui os casos de zero e de um acionamento.",
+      "explanation": "0,10 + 0,40 = 0,50.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-07",
+      "title": "Probabilidade que falta",
+      "prompt": "Para X igual a 0, 1, 2, 3 e 4, as probabilidades são 0,05, 0,10, 0,15, 0,20 e a, respectivamente. Qual é o valor de a?",
+      "answer": "0.5",
+      "hint": "A distribuição completa deve somar 1.",
+      "explanation": "As quatro probabilidades conhecidas somam 0,50. Logo, a = 1 − 0,50 = 0,50.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    },
+    {
+      "id": "roberta-rev-06",
+      "title": "Salto em 1",
+      "prompt": "Uma variável inteira X tem distribuição acumulada F(x) igual a 0 para x < 0, 0,2 para 0 ≤ x < 1, 0,5 para 1 ≤ x < 2, 0,9 para 2 ≤ x < 3 e 1 para x ≥ 3. Qual é P(X = 1)?",
+      "answer": "0.3",
+      "hint": "Subtraia o valor imediatamente anterior a 1 do valor em 1.",
+      "explanation": "P(X = 1) = 0,5 − 0,2 = 0,3.",
+      "clue": "A chave do observatório ganhou um novo fragmento."
+    }
+  ],
+  [
+    {
+      "id": "roberta-mod-05",
+      "title": "Salto em 2",
+      "prompt": "Uma variável inteira X tem distribuição acumulada F(x) igual a 0 para x < 0, 0,2 para 0 ≤ x < 1, 0,5 para 1 ≤ x < 2, 0,9 para 2 ≤ x < 3 e 1 para x ≥ 3. Qual é P(X = 2)?",
+      "answer": "0.4",
+      "hint": "A massa em 2 é o salto da acumulada entre o trecho anterior e o valor em 2.",
+      "explanation": "P(X = 2) = 0,9 − 0,5 = 0,4.",
+      "clue": "O núcleo recebeu mais um dado de estabilização."
+    },
+    {
+      "id": "roberta-mod-01",
+      "title": "Variância binomial máxima",
+      "prompt": "Uma binomial tem 200 ensaios. A variância é máxima quando a probabilidade de sucesso é 0,5. Qual é a variância máxima?",
+      "answer": "50",
+      "hint": "Substitua os valores em n × p × (1 − p).",
+      "explanation": "200 × 0,5 × 0,5 = 50.",
+      "clue": "O núcleo recebeu mais um dado de estabilização."
+    },
+    {
+      "id": "roberta-mod-02",
+      "title": "Coeficiente da variância binomial",
+      "prompt": "Uma variável binomial tem n ensaios e probabilidade de sucesso 0,3. Sua variância pode ser escrita como k × n. Qual é o valor de k?",
+      "answer": "0.21",
+      "hint": "Calcule o produto entre a probabilidade de sucesso e seu complemento.",
+      "explanation": "0,3 × 0,7 = 0,21.",
+      "clue": "O núcleo recebeu mais um dado de estabilização."
+    },
+    {
+      "id": "roberta-rev-05",
+      "title": "Desvio da diferença binomial",
+      "prompt": "X conta documentos com erros entre 10 entregues a Lucas, com probabilidade 0,25 em cada um. Y conta erros entre 17 documentos entregues a João, com probabilidade 0,75 em cada um. X e Y são binomiais independentes. Qual é o desvio padrão de Y − X? Responda em decimal ou fração.",
+      "answer": "9/4",
+      "hint": "Para variáveis independentes, as variâncias somam mesmo na diferença.",
+      "explanation": "Var(X) = 30/16 e Var(Y) = 51/16. A raiz de 81/16 é 9/4.",
+      "clue": "O núcleo recebeu mais um dado de estabilização."
+    },
+    {
+      "id": "roberta-mod-03",
+      "title": "Variância de Poisson",
+      "prompt": "Uma variável de Poisson tem valor esperado 4. Qual é sua variância?",
+      "answer": "4",
+      "hint": "Neste modelo, média e variância são iguais ao parâmetro λ.",
+      "explanation": "Como λ = 4, a variância também é 4.",
+      "clue": "O núcleo recebeu mais um dado de estabilização."
+    },
+    {
+      "id": "roberta-mod-04",
+      "title": "Chegadas ao banco",
+      "prompt": "O número de clientes que chegam a um banco por minuto segue Poisson com média 8. Qual é a probabilidade de chegarem no máximo 2 clientes em um minuto? Digite a probabilidade em decimal com 4 casas.",
+      "answer": "0.0138",
+      "hint": "Some as probabilidades de zero, um e dois clientes.",
+      "explanation": "A soma é (1 + 8 + 32) × exp(−8) ≈ 0,01375397, que arredondada dá 0,0138.",
+      "clue": "O núcleo recebeu mais um dado de estabilização."
+    }
+  ],
+  [
+    {
+      "id": "f1",
+      "title": "Linha de montagem",
+      "prompt": "Uma máquina produz 18 peças por minuto. Quantas produz em 7 minutos?",
+      "answer": "126",
+      "hint": "Multiplique a produção pelo tempo.",
+      "explanation": "18 × 7 = 126 peças.",
+      "clue": "A linha de montagem foi restaurada."
+    },
+    {
+      "id": "f2",
+      "title": "Engrenagens",
+      "prompt": "Uma engrenagem dá 4 voltas enquanto outra dá 12. Se a primeira der 9 voltas, quantas dará a segunda?",
+      "answer": "27",
+      "hint": "A segunda gira três vezes mais.",
+      "explanation": "9 × 3 = 27 voltas.",
+      "clue": "As engrenagens abriram uma porta oculta."
+    },
+    {
+      "id": "f3",
+      "title": "Lote defeituoso",
+      "prompt": "Em um lote de 200 peças, 10 apresentam defeito. Qual é a porcentagem de peças defeituosas?",
+      "answer": "5",
+      "hint": "Divida 10 por 200 e multiplique por 100.",
+      "explanation": "10 ÷ 200 × 100 = 5%.",
+      "clue": "O último sinal vem da ala assombrada."
+    }
+  ],
+  [
+    {
+      "id": "h1",
+      "title": "As badaladas",
+      "prompt": "O sino toca 3, 6, 12 e 24 vezes em noites consecutivas. Quantas vezes tocará na próxima noite?",
+      "answer": "48",
+      "hint": "Cada quantidade é o dobro da anterior.",
+      "explanation": "24 × 2 = 48 badaladas.",
+      "clue": "As badaladas seguem um programa."
+    },
+    {
+      "id": "h2",
+      "title": "Sombras no corredor",
+      "prompt": "Quatro projetores criam 7 sombras cada um. Quantas sombras aparecem ao todo?",
+      "answer": "28",
+      "hint": "Multiplique o número de projetores por 7.",
+      "explanation": "4 × 7 = 28 sombras.",
+      "clue": "As sombras são projeções de segurança."
+    },
+    {
+      "id": "h3",
+      "title": "Cadeado espectral",
+      "prompt": "O cadeado abre com x na equação 3x − 9 = 18. Qual é x?",
+      "answer": "9",
+      "hint": "Some 9 aos dois lados e divida por 3.",
+      "explanation": "3x = 27; x = 9.",
+      "clue": "Código final recuperado. O instituto está seguro!"
+    }
+  ]
+]

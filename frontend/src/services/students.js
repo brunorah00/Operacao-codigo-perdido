@@ -1,6 +1,7 @@
 export const STUDENT_SESSION_KEY='codigo-perdido-aluno-local-v1';
 export const COMPETITION_MIGRATION='202611020004_room_list_entry.sql';
 export function competitionError(error){
+ if(error?.code==='42703'||error?.message?.includes('save_school_room_questions')&&error?.code==='PGRST202')return 'Ative o banco de desafios por sala no Supabase executando a migração 202612020001_room_question_bank.sql.';
  if(['PGRST202','PGRST205','42P01','42883'].includes(error?.code))return `Ative a competição no Supabase executando a migração ${COMPETITION_MIGRATION}.`;
  return error?.message||'Não foi possível conectar à competição. Verifique sua conexão.';
 }

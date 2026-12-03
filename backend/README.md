@@ -18,6 +18,7 @@ Não repita migrações já aplicadas. Em um projeto novo, execute todas na orde
 4. `202611020002_nickname_competitions.sql`
 5. `202611020003_school_rooms.sql`
 6. `202611020004_room_list_entry.sql`
+7. `202612020001_room_question_bank.sql`
 
 Os arquivos estão em `backend/supabase/migrations/`. Aplique a migração e publique o frontend atualizado. As variáveis do Render permanecem iguais.
 
@@ -28,6 +29,14 @@ Professores usam e-mail, senha e aprovação administrativa. Após entrar, o pai
 Cada professor lista e gerencia apenas suas próprias salas. O administrador pode gerenciar todas e continua aprovando professores. As funções de criação, exclusão e reset verificam o perfil ativo e a propriedade da sala no servidor. Professores pendentes ou revogados e alunos não possuem essas permissões.
 
 O nome e o estado das salas são públicos para acompanhamento e classificação. A função `available_school_rooms` disponibiliza apenas identificador, nome da sala e nome do professor, sem e-mails ou códigos. `join_school_room` valida a sala escolhida e reutiliza a entrada protegida contra exclusão/reset concorrentes. Os códigos internos continuam funcionando para compatibilidade, mas não são necessários nem expostos na lista dos alunos.
+
+## Banco de desafios por sala
+
+Em um projeto que já oferece a seleção por sala, aplique somente `202612020001_room_question_bank.sql` antes de publicar o frontend atualizado.
+
+Abra a sala como professor aprovado ou administrador e use **Banco de desafios → Importar JSON → Salvar banco**. As perguntas salvas no navegador pelo professor na versão anterior aparecem no editor como rascunho até a primeira publicação. Salas sem banco publicado usam as perguntas originais.
+
+Uma nova versão do banco abre uma campanha nova para os participantes, que continuam na mesma sala. O ranking só mostra resultados do banco atual. Reiniciar a sala preserva o banco publicado.
 
 ## Alunos
 
